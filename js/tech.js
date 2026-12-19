@@ -87,7 +87,7 @@
         </div>
         <ul class="perks">
           <li>${icon('chat')} Confirmas tu pedido por WhatsApp</li>
-          <li>${icon('truck')} Envíos a todo Costa Rica</li>
+          <li>${icon('truck')} Envío gratis en San José desde ₡15.000</li>
           <li>${icon('check')} Pago por SINPE Móvil o transferencia</li>
         </ul>
       </div>
@@ -228,7 +228,7 @@
   window.addEventListener('DOMContentLoaded', () => {
     feature(['audio', 'charge', 'watch', 'speakers', 'power', 'cases', 'home', 'gaming', 'creator', 'cables', 'holder', 'pc', 'storage', 'glass', 'gadgets', 'signal', 'tools']);
     $$('[data-icon]').forEach((el) => { el.outerHTML = icon(el.dataset.icon, el.className); });
-    S().init({ section: 'tech', brand: 'Nexo', card, detail, placeholder, icon: () => '', perPage: 36, allTitle: 'Todos los productos', onAdd, onApply: () => requestAnimationFrame(moveInd) });
+    S().init({ section: 'tech', brand: 'NexTech', card, detail, placeholder, icon: () => '', perPage: 36, allTitle: 'Todos los productos', onAdd, onApply: () => requestAnimationFrame(moveInd) });
     floatHero(); rail(); circles(); sister(); chrome(); reveals();
     if (document.fonts) document.fonts.ready.then(moveInd);
   });

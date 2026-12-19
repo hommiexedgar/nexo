@@ -12,7 +12,7 @@
 
   const THEMES = {
     tech: {
-      title: 'Nexo Radio', sub: 'Deep house', bpm: 123, swing: .1, bright: 2600,
+      title: 'NexTech Radio', sub: 'Deep house', bpm: 123, swing: .1, bright: 2600,
       // Fmaj9, Em7, Dm9, Cmaj9 (una por cada 2 compases)
       chords: [[53, 57, 60, 64, 67], [52, 55, 59, 62, 66], [50, 53, 57, 60, 64], [48, 52, 55, 59, 62]],
       roots: [41, 40, 38, 36], stab: [3, 10], bass: [2, 6, 10, 13, 14]

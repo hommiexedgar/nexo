@@ -374,3 +374,17 @@ footer { padding: 40px 0 30px; border-top: 1px solid var(--line); background: rg
 /* ---------- La foto viaja de la tarjeta a la ficha ---------- */
 ::view-transition-group(prod) { animation-duration: .6s; animation-timing-function: cubic-bezier(.25, 1, .3, 1); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
+
+/* envío en el carrito */
+#cart-ship { display: grid; gap: 6px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 14px; }
+#cart-ship[hidden], .ship-goal[hidden] { display: none; }
+.ship-row { display: flex; justify-content: space-between; gap: 16px; color: var(--ink2); }
+.ship-row span:last-child { color: var(--ink); font-variant-numeric: tabular-nums; }
+.ship-row .ship-free { color: var(--blue); font-weight: 600; }
+.ship-goal { margin-top: 6px; }
+.ship-goal p { font-size: 13px; color: var(--ink2); margin-bottom: 7px; }
+.ship-goal b { color: var(--ink); font-weight: 600; }
+.ship-bar { height: 4px; border-radius: 4px; background: rgba(0, 0, 0, .07); overflow: hidden; }
+.ship-bar i { display: block; height: 100%; background: var(--blue); transform-origin: left; transition: transform .7s var(--ease), background .4s; }
+.ship-goal.done p { color: var(--blue); font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .ship-bar i { transition: none; } }

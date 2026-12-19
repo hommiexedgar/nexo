@@ -132,7 +132,10 @@
       const form = $('#checkout');
       if (form) {
         const sel = form.querySelector('[name=entrega]');
-        if (sel && CFG.deliveryOptions) sel.innerHTML = CFG.deliveryOptions.map((d) => `<option>${esc(d)}</option>`).join('');
+        if (sel) {
+          sel.innerHTML = this.delivery().map((d, n) => `<option value="${n}">${esc(d.n)} (${d.fee ? fmt(d.fee) : 'gratis'})</option>`).join('');
+          sel.addEventListener('change', () => this.renderTotals());
+        }
         form.addEventListener('submit', (e) => { e.preventDefault(); this.checkout(form); });
       }
       // carga progresiva
@@ -241,8 +244,49 @@
             </div>
           </div>`).join('');
       }
-      const tot = $('#cart-total'); if (tot) tot.textContent = fmt(Cart.total()) + (Cart.pending() ? ' + por confirmar' : '');
       const form = $('#checkout'); if (form) form.hidden = !items.length;
+      this.renderTotals();
+    },
+
+    // Entrega: lista de {n, fee, free}. Acepta también la lista vieja de textos (sin costo definido).
+    delivery() {
+      const d = CFG.delivery || (CFG.deliveryOptions || []).map((n) => ({ n, fee: null }));
+      return d.length ? d : [{ n: 'Envío', fee: null }];
+    },
+    shipping() {
+      const sel = $('#checkout [name=entrega]');
+      const d = this.delivery()[sel ? +sel.value || 0 : 0];
+      const sub = Cart.total();
+      const fee = d.fee == null ? null : (d.free && sub >= d.free ? 0 : d.fee);
+      return { d, sub, fee, missing: d.free && d.fee && sub < d.free ? d.free - sub : 0 };
+    },
+    renderTotals() {
+      const tot = $('#cart-total'); if (!tot) return;
+      const box = tot.closest('.total');
+      let info = $('#cart-ship');
+      if (!info && box) {
+        info = document.createElement('div'); info.id = 'cart-ship';
+        info.innerHTML = `<div class="ship-row"><span>Subtotal</span><span data-ship="sub"></span></div>
+          <div class="ship-row"><span>Envío</span><span data-ship="fee"></span></div>
+          <div class="ship-goal"><p data-ship="msg"></p><div class="ship-bar"><i></i></div></div>`;
+        box.parentNode.insertBefore(info, box);
+      }
+      const s = this.shipping();
+      const pend = Cart.pending() ? ' + por confirmar' : '';
+      if (info) {
+        info.hidden = !Cart.count();
+        const q = (k) => info.querySelector(`[data-ship=${k}]`);
+        q('sub').textContent = fmt(s.sub);
+        const fee = q('fee');
+        fee.textContent = s.fee == null ? 'Por confirmar' : (s.fee ? fmt(s.fee) : 'Gratis');
+        fee.classList.toggle('ship-free', s.fee === 0 && !!s.d.free);
+        const goal = info.querySelector('.ship-goal');
+        goal.hidden = !(s.d.free && s.d.fee);
+        goal.classList.toggle('done', !s.missing);
+        q('msg').innerHTML = s.missing ? `Te faltan <b>${fmt(s.missing)}</b> para el envío gratis en San José.` : 'Tu envío en San José es gratis.';
+        info.querySelector('.ship-bar i').style.transform = `scaleX(${s.d.free ? Math.min(1, s.sub / s.d.free) : 0})`;
+      }
+      tot.textContent = fmt(s.sub + (s.fee || 0)) + pend;
     },
 
     toggleCart(open) {
@@ -278,12 +322,16 @@
       const items = Object.values(Cart.get()); if (!items.length) return;
       const f = new FormData(form);
       const lines = items.map((c) => `• ${c.q} × ${c.n}${c.o ? ` (${c.o})` : ''}${c.k ? ` (ref ${c.k})` : ''} — ${c.p ? fmt(c.p * c.q) : 'precio a confirmar'}`);
+      const s = this.shipping();
+      const pend = Cart.pending() ? ' + productos con precio a confirmar' : '';
       const msg = [
         `¡Hola ${this.o.brand || CFG.name || ''}! Quiero hacer este pedido:`, '', ...lines, '',
-        `Total: ${fmt(Cart.total())}${Cart.pending() ? ' + productos con precio a confirmar' : ''}`, '',
+        `Subtotal: ${fmt(s.sub)}`,
+        `Envío: ${s.fee == null ? 'por confirmar' : (s.fee ? fmt(s.fee) : 'gratis')}`,
+        `Total: ${fmt(s.sub + (s.fee || 0))}${pend}`, '',
         `Nombre: ${f.get('nombre')}`,
         `Teléfono: ${f.get('telefono')}`,
-        `Entrega: ${f.get('entrega')}`,
+        `Entrega: ${s.d.n}`,
         `Dirección: ${f.get('direccion')}`,
         f.get('nota') ? `Nota: ${f.get('nota')}` : ''
       ].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
