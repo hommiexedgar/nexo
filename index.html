@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexo: tecnología y accesorios</title>
+  <meta name="description" content="Audífonos, cargadores, parlantes, power banks, smartwatch y accesorios para celular y compu. Pedidos por WhatsApp con envío a todo Costa Rica.">
+  <meta name="theme-color" content="#f5f5f7">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tech.css?v=20261127f">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="nav-in glass">
+      <a class="logo" href="index.html" aria-label="Nexo, inicio">nexo</a>
+      <nav class="links" aria-label="Categorías destacadas">
+        <button data-jump="audio">Audio</button>
+        <button data-jump="charge">Carga</button>
+        <button data-jump="watch">Smartwatch</button>
+        <button data-jump="home">Hogar</button>
+      </nav>
+      <label class="search">
+        <span class="sr">Buscar productos</span>
+        <span data-icon="search"></span>
+        <input id="search" type="search" placeholder="Buscar" autocomplete="off">
+      </label>
+      <button class="cart-btn" data-cart-open aria-label="Abrir carrito">
+        <span data-icon="bag"></span>
+        <span class="cart-count" data-cart-count hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-copy" id="hero-copy">
+        <h1><span>Todo</span> <span>conectado.</span></h1>
+        <p class="hero-sub">Audífonos, cargadores, smartwatch y accesorios para tu iPhone, Android y compu. Pide por WhatsApp y te lo enviamos a todo Costa Rica.</p>
+        <div class="cta">
+          <a class="btn" href="#catalog">Comprar</a>
+          <a class="more" href="#lineup">Ver lo nuevo <span data-icon="chev"></span></a>
+        </div>
+      </div>
+      <div class="float" id="float" aria-hidden="true"></div>
+    </section>
+
+    <section class="lineup" id="lineup">
+      <div class="wrap row-head">
+        <h2 class="rv"><b>Lo nuevo.</b> Recién llegado a la tienda.</h2>
+        <div class="arrows">
+          <button class="glass" data-scroll="-1" aria-label="Anterior"><span data-icon="left"></span></button>
+          <button class="glass" data-scroll="1" aria-label="Siguiente"><span data-icon="chev"></span></button>
+        </div>
+      </div>
+      <div class="rail" id="rail"></div>
+    </section>
+
+    <section class="cats-sec">
+      <div class="wrap">
+        <h2 class="rv"><b>Explora.</b> Todo lo que tu equipo necesita.</h2>
+        <div class="circles" id="circles"></div>
+      </div>
+    </section>
+
+    <section class="s3d" id="s3d" aria-label="Audífonos y cables">
+      <div class="s3d-sticky">
+        <canvas id="s3d-canvas" aria-hidden="true"></canvas>
+        <div class="s3d-caps">
+          <div class="cap on" data-cap="0"><h2>Sonido que se queda contigo.</h2><p>Audífonos inalámbricos, de diadema y con cable, listos para tu iPhone o Android.</p></div>
+          <div class="cap" data-cap="1"><h2>Cables que aguantan el día a día.</h2><p>Tipo C, Lightning y micro USB, con carga rápida.</p></div>
+          <div class="cap" data-cap="2"><h2>Todo conectado.</h2><p>Escoge lo que necesitas y te lo enviamos a todo Costa Rica.</p>
+            <div class="cap-cta"><button class="btn" data-jump="audio">Ver audífonos</button><button class="btn btn-soft" data-jump="cables">Ver cables</button></div></div>
+        </div>
+        <div class="s3d-progress" aria-hidden="true"><i id="s3d-bar"></i></div>
+      </div>
+    </section>
+
+    <section id="catalog">
+      <div class="filterbar" id="filterbar">
+        <div class="fb-in glass">
+          <div class="cats" id="cats" role="toolbar" aria-label="Categorías"></div>
+          <label class="sort"><span class="sr">Ordenar</span>
+            <select id="sort">
+              <option value="new">Destacados</option>
+              <option value="asc">Precio: menor a mayor</option>
+              <option value="desc">Precio: mayor a menor</option>
+              <option value="az">Nombre A–Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="results-bar">
+          <h2 id="results-title">Todos los productos</h2>
+          <span class="count" id="count" aria-live="polite"></span>
+        </div>
+        <div class="subs" id="subs" hidden></div>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="empty" hidden>
+          <h3>No encontramos ese producto.</h3>
+          <p>Prueba con otra palabra, como “tipo C” o “bluetooth”.</p>
+          <button class="btn" data-clear-filters>Ver todo el catálogo</button>
+        </div>
+        <div class="more-wrap"><button class="btn btn-soft" id="more" hidden>Mostrar más</button></div>
+        <div id="sentinel"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div><b>Comprar</b><ul><li>Agrega productos al carrito</li><li>Envía tu pedido por WhatsApp</li><li>Paga por SINPE Móvil o transferencia</li></ul></div>
+        <div><b>Envíos</b><ul><li>Correos de Costa Rica</li><li>Mensajería en GAM</li><li>Retiro en punto de entrega</li></ul></div>
+        <div><b>Ayuda</b><ul><li>Precios en colones, IVA incluido</li><li>Disponibilidad sujeta a confirmación</li></ul></div>
+      </div>
+      <p class="legal">© 2026 Nexo. Las fotos marcadas como referenciales pueden variar del producto final.</p>
+    </div>
+  </footer>
+
+  <aside id="cart" aria-hidden="true">
+    <div class="scrim" data-cart-close></div>
+    <div class="drawer glass-strong" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="drawer-head">
+        <h3 id="cart-title">Carrito</h3>
+        <button class="x" data-cart-close aria-label="Cerrar carrito"><span data-icon="x"></span></button>
+      </div>
+      <div class="drawer-body" id="cart-items"></div>
+      <div class="drawer-foot">
+        <div class="total"><span>Total</span><b id="cart-total">₡0</b></div>
+        <form id="checkout" hidden>
+          <div class="two">
+            <label>Nombre<input name="nombre" required autocomplete="name"></label>
+            <label>Teléfono<input name="telefono" required inputmode="tel" autocomplete="tel"></label>
+          </div>
+          <label>Entrega<select name="entrega"></select></label>
+          <label>Dirección<input name="direccion" required autocomplete="street-address" placeholder="Provincia, cantón, señas"></label>
+          <label>Nota (opcional)<textarea name="nota" rows="1"></textarea></label>
+          <button class="btn btn-wa" type="submit"><span data-icon="chat"></span>Enviar pedido por WhatsApp</button>
+          <p class="fine">Te confirmamos disponibilidad y costo de envío antes de pagar.</p>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <div id="modal" aria-hidden="true">
+    <div class="scrim" data-modal-close></div>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="x glass" data-modal-close aria-label="Cerrar"><span data-icon="x"></span></button>
+      <div class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js?v=20261130a"></script>
+  <script src="data/tech.js?v=20261127f"></script>
+  <script src="js/store.js?v=20261130a"></script>
+  <script src="js/tech.js?v=20261127f"></script>
+  <script src="js/scene3d.js?v=20261127f"></script>
+  <script>window.MUSIC = { theme: 'tech' };</script>
+  <script src="js/music.js?v=20261130a"></script>
+</body>
+</html>
