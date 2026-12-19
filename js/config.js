@@ -5,7 +5,7 @@ window.STORE_CONFIG = {
   brands: { tech: 'NexTech' },
   // Número de WhatsApp que recibe los pedidos, con código de país y sin espacios ni "+".
   // Ejemplo Costa Rica: '50688887777'
-  whatsapp: '50600000000',
+  whatsapp: '50660110050',
   currency: '₡',
   // Formas de entrega. fee = costo del envío; free = monto desde el cual ese envío es gratis.
   delivery: [
